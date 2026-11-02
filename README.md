@@ -4,7 +4,6 @@ Menu « Saito » commun aux plugins WordPress Saito (Navi, FAQ, Calendar Event, 
 
 - **Saito > Tableau de bord** : les plugins Saito, installés ou non.
 - **Un sous-menu par plugin actif**, ajouté par le plugin lui-même.
-- **Saito > Outils** : CSS et JavaScript additionnels du site.
 - **Saito > Documentation** : code source, documentation, Notion, WordPress.org.
 
 ## Fonctionnement
