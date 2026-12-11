@@ -1,23 +1,33 @@
 # Saito Hub
 
-Menu « Saito » commun aux plugins WordPress Saito (Navi, FAQ, Calendar Event, Store Locator, et les suivants),
-et aux modules PrestaShop Saito (voir [PrestaShop](#prestashop)).
+Menu « Saito » commun aux extensions Saito, pour **WordPress** et pour **PrestaShop** : un seul dépôt, deux dossiers.
+
+| Dossier | Pour | Embarqué dans |
+|---|---|---|
+| `hub/` | WordPress | chaque plugin Saito (`includes/saito-hub/`) : Navi, FAQ, Calendar Event, Store Locator… |
+| `prestashop/` | PrestaShop | chaque module Saito (`saitohub/`) : Saito Navi, Saito AI Disclosure, Saito Cache |
+
+Saito Hub n'est ni un plugin ni un module : il n'a **pas de release ni de zip**. Il est recopié dans chaque
+extension (`bin/sync.sh` pour WordPress, `bin/sync-prestashop.sh` pour PrestaShop) et arrive sur les sites
+avec elles. Les zips à installer sont ceux des extensions.
+
+## WordPress
 
 - **Saito > Tableau de bord** : les plugins Saito, installés ou non.
 - **Un sous-menu par plugin actif**, ajouté par le plugin lui-même.
 - **Saito > Documentation** : code source, documentation, Notion, WordPress.org.
 
-## Fonctionnement
+### Fonctionnement
 
 Ce n'est pas un plugin : `hub/` est embarqué dans chaque plugin Saito (`includes/saito-hub/`). Chaque copie déclare sa version (`hub/load.php`) ; sur `plugins_loaded`, seule la plus récente est chargée. Le menu existe dès qu'un plugin Saito est actif.
 
-## Mettre à jour
+### Mettre à jour
 
 1. Modifier `hub/` ici, et augmenter la version dans `hub/load.php` (`saito_hub_register_version( 'x.y.z', … )`).
 2. `bin/sync.sh` recopie `hub/` dans chaque plugin, avec son text domain.
 3. Publier une version de **chaque** plugin : le hub le plus récent l'emporte sur un site où plusieurs plugins Saito sont installés.
 
-## Ajouter un plugin Saito
+### Ajouter un plugin Saito
 
 1. L'ajouter au catalogue (`saito_hub_catalog()` dans `hub/hub.php`) et à la liste de `bin/sync.sh`.
 2. Dans le plugin : `require_once …/includes/saito-hub/load.php;`, déclarer le plugin via le filtre `saito_hub_plugins` (`version`, `settings_url`, `menu_slugs`), ajouter ses pages avec `add_submenu_page( saito_hub_menu_slug(), … )`, et `require __DIR__ . '/includes/saito-hub/uninstall.php';` dans son `uninstall.php`.
@@ -36,7 +46,7 @@ Saito Cache, Saito Top Bar). Il ajoute le menu **Personnaliser > Saito** du back
 - `prestashop/saitohub/` est embarqué dans chaque module (`<module>/saitohub/`), avec les contrôleurs
   communs `AdminSaito`, `AdminSaitoDashboard` et `AdminSaitoDocs` (`<module>/controllers/admin/`).
 - Chaque copie déclare sa version (`saito_hub_register()` dans `load.php`) ; `saito_hub()` charge la plus
-  récente des copies présentes dans les modules Saito et renvoie le nom de sa classe (`SaitoHub_1_0_0`).
+  récente des copies présentes dans les modules Saito et renvoie le nom de sa classe (`SaitoHub_1_0_1` pour la version 1.0.1).
 - Les onglets communs appartiennent à un seul module Saito. PrestaShop supprime les onglets d'un module
   désinstallé et masque ceux d'un module désactivé : avant cela, le hub les transmet à un autre module
   Saito actif. À l'activation ou à l'installation, un module reprend un menu orphelin ou masqué.

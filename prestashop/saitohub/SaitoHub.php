@@ -28,9 +28,9 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-class SaitoHub_1_0_0
+class SaitoHub_1_0_1
 {
-    const VERSION = '1.0.0';
+    const VERSION = '1.0.1';
 
     /** Onglet « Saito » du menu, dans la section Personnaliser. */
     const MENU = 'AdminSaito';
@@ -300,7 +300,10 @@ class SaitoHub_1_0_0
      * ------------------------------------------------------------------ */
 
     /**
-     * Logo Saito à la place de l'icône du menu (une seule fois par page).
+     * Logo Saito en blanc à la place de l'icône du menu (une seule fois par
+     * page), comme les icônes natives du back-office : blanc, bleu quand le
+     * menu est actif. Le logo sert de masque sur la couleur du texte ; le
+     * blanc est forcé, car PrestaShop grise les icônes « extension » des modules.
      *
      * @return string
      */
@@ -311,10 +314,13 @@ class SaitoHub_1_0_0
             return '';
         }
         $done = true;
-        $logo = __PS_BASE_URI__ . 'modules/' . basename(dirname(__DIR__)) . '/saitohub/logo.png';
+        $logo = 'url("' . self::e(__PS_BASE_URI__ . 'modules/' . basename(dirname(__DIR__)) . '/saitohub/logo-menu.png') . '") center/contain no-repeat';
 
-        return '<style>#subtab-' . self::MENU . ' > a > .material-icons:not(.sub-tabs-arrow){font-size:0!important;width:20px;height:20px;'
-            . 'background:url("' . htmlspecialchars($logo, ENT_QUOTES, 'UTF-8') . '") center/contain no-repeat;vertical-align:middle}</style>';
+        $icon = '#subtab-' . self::MENU . ' > a > .material-icons:not(.sub-tabs-arrow)';
+
+        return '<style>' . $icon . '{font-size:0!important;width:20px;height:20px;color:#fff!important;'
+            . 'background-color:currentColor;-webkit-mask:' . $logo . ';mask:' . $logo . ';vertical-align:middle}'
+            . '#subtab-' . self::MENU . '.link-active > a > .material-icons:not(.sub-tabs-arrow){color:#25b9d7!important}</style>';
     }
 
     /**
@@ -391,7 +397,7 @@ class SaitoHub_1_0_0
                 $action = '<a class="btn btn-primary" href="' . self::e(self::settingsUrl($name)) . '"><i class="icon-cogs"></i> Réglages</a>'
                     . ' <a class="btn btn-link" href="' . self::e($info['docs']) . '" target="_blank" rel="noopener noreferrer">Documentation</a>';
             } else {
-                $action = '<a class="btn btn-default" href="' . self::e(self::downloadUrl($info)) . '"><i class="icon-download"></i> Télécharger</a>'
+                $action = '<a class="btn btn-default" href="' . self::e(self::downloadUrl($info)) . '" target="_blank" rel="noopener noreferrer"><i class="icon-download"></i> Télécharger</a>'
                     . ' <a class="btn btn-link" href="' . self::e($info['docs']) . '" target="_blank" rel="noopener noreferrer">Documentation</a>';
             }
             $html .= '<div class="panel saito-hub-card' . ($module ? ' is-active' : '') . '">'
