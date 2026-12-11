@@ -14,6 +14,7 @@ MODULES="
 navi                  $HOME/projets/saito-navi-prestashop/navi
 saitoaidisclosure     $HOME/projets/saito-ai-disclosure-prestashop/saitoaidisclosure
 saitocache            $HOME/projets/saito-cache-prestashop
+saitotopbar           $HOME/projets/pmtopbar
 "
 
 echo "$MODULES" | while read -r name dir; do

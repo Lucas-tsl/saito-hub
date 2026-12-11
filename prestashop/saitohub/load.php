@@ -12,7 +12,7 @@
  * (prestashop/, recopié par bin/sync-prestashop.sh).
  *
  * @author    Troteseil Lucas
- * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @license   https://opensource.org/licenses/MIT MIT (voir saitohub/LICENSE)
  */
 
 if (!defined('_PS_VERSION_')) {
@@ -67,4 +67,4 @@ if (!function_exists('saito_hub_register')) {
     }
 }
 
-saito_hub_register('1.0.1', 'SaitoHub_1_0_1', __DIR__ . '/SaitoHub.php');
+saito_hub_register('1.0.2', 'SaitoHub_1_0_2', __DIR__ . '/SaitoHub.php');

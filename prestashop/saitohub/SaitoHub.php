@@ -19,18 +19,19 @@
  *   enable()    : parent::enable() puis $hub::enable($this);
  *   disable()   : $hub::disable($this); puis parent::disable();
  *   hookDisplayBackOfficeHeader() : $hub = saito_hub(); return $hub::backOfficeHeader();
+ *   hookActionAdminMenuTabsModifier($params) : $hub = saito_hub(); $hub::menuTabs($params['tabs']);
  *
  * @author    Troteseil Lucas
- * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @license   https://opensource.org/licenses/MIT MIT (voir saitohub/LICENSE)
  */
 
 if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-class SaitoHub_1_0_1
+class SaitoHub_1_0_2
 {
-    const VERSION = '1.0.1';
+    const VERSION = '1.0.2';
 
     /** Onglet « Saito » du menu, dans la section Personnaliser. */
     const MENU = 'AdminSaito';
@@ -97,8 +98,12 @@ class SaitoHub_1_0_1
         foreach ($tabs as $class => $labels) {
             $ok = self::saveTab($class, self::MENU, (array) $labels, '', $module->name) && $ok;
         }
-        if (!$module->isRegisteredInHook('displayBackOfficeHeader')) {
-            $ok = $module->registerHook('displayBackOfficeHeader') && $ok;
+        // Hooks d'affichage (logo, menu ouvert) : sans effet sur le résultat,
+        // pour qu'ils ne fassent jamais échouer une installation ou une mise à jour.
+        foreach (['displayBackOfficeHeader', 'actionAdminMenuTabsModifier'] as $hook) {
+            if (!$module->isRegisteredInHook($hook)) {
+                $module->registerHook($hook);
+            }
         }
         self::sortMenu();
 
@@ -302,8 +307,9 @@ class SaitoHub_1_0_1
     /**
      * Logo Saito en blanc à la place de l'icône du menu (une seule fois par
      * page), comme les icônes natives du back-office : blanc, bleu quand le
-     * menu est actif. Le logo sert de masque sur la couleur du texte ; le
-     * blanc est forcé, car PrestaShop grise les icônes « extension » des modules.
+     * menu est actif. L'icône garde la boîte des icônes natives (même police,
+     * même taille, donc même alignement avec le libellé) : son texte devient
+     * transparent et le logo est peint par-dessus, en masque.
      *
      * @return string
      */
@@ -315,12 +321,74 @@ class SaitoHub_1_0_1
         }
         $done = true;
         $logo = 'url("' . self::e(__PS_BASE_URI__ . 'modules/' . basename(dirname(__DIR__)) . '/saitohub/logo-menu.png') . '") center/contain no-repeat';
-
         $icon = '#subtab-' . self::MENU . ' > a > .material-icons:not(.sub-tabs-arrow)';
 
-        return '<style>' . $icon . '{font-size:0!important;width:20px;height:20px;color:#fff!important;'
-            . 'background-color:currentColor;-webkit-mask:' . $logo . ';mask:' . $logo . ';vertical-align:middle}'
-            . '#subtab-' . self::MENU . '.link-active > a > .material-icons:not(.sub-tabs-arrow){color:#25b9d7!important}</style>';
+        return '<style>' . $icon . '{color:transparent!important;background-color:#fff;-webkit-mask:' . $logo . ';mask:' . $logo . '}'
+            . '#subtab-' . self::MENU . '.link-active > a > .material-icons:not(.sub-tabs-arrow){background-color:#25b9d7}</style>';
+    }
+
+    /**
+     * Hook actionAdminMenuTabsModifier : sur la configuration d'un module
+     * Saito (AdminModules&configure=…), le menu Saito reste ouvert et l'onglet
+     * du module actif, comme si on était resté dans Saito. Sans cela, le
+     * back-office ouvre le menu Modules.
+     *
+     * @param array $tabs Arbre du menu, modifié sur place
+     */
+    public static function menuTabs(array &$tabs)
+    {
+        $module = (string) Tools::getValue('configure');
+        if ('AdminModules' !== Tools::getValue('controller') || !isset(self::catalog()[$module])) {
+            return;
+        }
+        $path = self::findPath($tabs, $module);
+        if (!$path) {
+            return;
+        }
+        self::clearCurrent($tabs);
+        $node = &$tabs;
+        foreach ($path as $index) {
+            $node[$index]['current'] = true;
+            $node[$index]['current_level'] = count($path) - 1;
+            $node = &$node[$index]['sub_tabs'];
+        }
+    }
+
+    /**
+     * Chemin (indices) jusqu'au premier onglet propre au module sous le menu Saito.
+     *
+     * @return int[] Vide si introuvable
+     */
+    protected static function findPath(array $tabs, $module, array $path = [], $inMenu = false)
+    {
+        foreach ($tabs as $index => $tab) {
+            $here = array_merge($path, [$index]);
+            // Les onglets communs (Tableau de bord, Documentation) peuvent appartenir au module : ignorés.
+            if ($inMenu && isset($tab['module']) && $tab['module'] === $module
+                && !in_array($tab['class_name'], [self::DASHBOARD, self::DOCS], true)) {
+                return $here;
+            }
+            if (!empty($tab['sub_tabs'])) {
+                $found = self::findPath($tab['sub_tabs'], $module, $here, $inMenu || self::MENU === $tab['class_name']);
+                if ($found) {
+                    return $found;
+                }
+            }
+        }
+
+        return [];
+    }
+
+    protected static function clearCurrent(array &$tabs)
+    {
+        foreach ($tabs as &$tab) {
+            $tab['current'] = false;
+            unset($tab['current_level']);
+            if (!empty($tab['sub_tabs'])) {
+                self::clearCurrent($tab['sub_tabs']);
+            }
+        }
+        unset($tab);
     }
 
     /**
