@@ -5,7 +5,7 @@ Menu « Saito » commun aux extensions Saito, pour **WordPress** et pour **Prest
 | Dossier | Pour | Embarqué dans |
 |---|---|---|
 | `hub/` | WordPress | chaque plugin Saito (`includes/saito-hub/`) : Navi, FAQ, Calendar Event, Store Locator… |
-| `prestashop/` | PrestaShop | chaque module Saito (`saitohub/`) : Saito Navi, Saito AI Disclosure, Saito Cache |
+| `prestashop/` | PrestaShop | chaque module Saito (`saitohub/`) : Saito Navi, Saito AI Disclosure, Saito Cache, Saito Top Bar |
 
 Saito Hub n'est ni un plugin ni un module : il n'a **pas de release ni de zip**. Il est recopié dans chaque
 extension (`bin/sync.sh` pour WordPress, `bin/sync-prestashop.sh` pour PrestaShop) et arrive sur les sites
@@ -46,11 +46,17 @@ Saito Cache, Saito Top Bar). Il ajoute le menu **Personnaliser > Saito** du back
 - `prestashop/saitohub/` est embarqué dans chaque module (`<module>/saitohub/`), avec les contrôleurs
   communs `AdminSaito`, `AdminSaitoDashboard` et `AdminSaitoDocs` (`<module>/controllers/admin/`).
 - Chaque copie déclare sa version (`saito_hub_register()` dans `load.php`) ; `saito_hub()` charge la plus
-  récente des copies présentes dans les modules Saito et renvoie le nom de sa classe (`SaitoHub_1_0_1` pour la version 1.0.1).
+  récente des copies présentes dans les modules Saito et renvoie le nom de sa classe (`SaitoHub_1_0_2` pour la version 1.0.2).
 - Les onglets communs appartiennent à un seul module Saito. PrestaShop supprime les onglets d'un module
   désinstallé et masque ceux d'un module désactivé : avant cela, le hub les transmet à un autre module
   Saito actif. À l'activation ou à l'installation, un module reprend un menu orphelin ou masqué.
 - Le logo Saito remplace l'icône du menu (hook `displayBackOfficeHeader`).
+
+### Licence
+
+`prestashop/` est sous licence **MIT** (`prestashop/saitohub/LICENSE`, recopié avec le hub), pour pouvoir être
+embarqué dans tous les modules Saito quelle que soit leur licence (MIT, GPL, AFL). `hub/` (WordPress) reste
+sous GPL-2.0, comme WordPress.
 
 ### Mettre à jour
 

@@ -3,7 +3,7 @@
  * Saito Hub : Saito > Documentation.
  * Copie du dépôt saito-hub (prestashop/), ne pas modifier dans un module.
  *
- * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @license   https://opensource.org/licenses/MIT MIT (voir saitohub/LICENSE)
  */
 
 if (!defined('_PS_VERSION_')) {
