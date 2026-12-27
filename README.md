@@ -46,7 +46,7 @@ Saito Cache, Saito Top Bar). Il ajoute le menu **Personnaliser > Saito** du back
 - `prestashop/saitohub/` est embarqué dans chaque module (`<module>/saitohub/`), avec les contrôleurs
   communs `AdminSaito`, `AdminSaitoDashboard` et `AdminSaitoDocs` (`<module>/controllers/admin/`).
 - Chaque copie déclare sa version (`saito_hub_register()` dans `load.php`) ; `saito_hub()` charge la plus
-  récente des copies présentes dans les modules Saito et renvoie le nom de sa classe (`SaitoHub_1_0_2` pour la version 1.0.2).
+  récente des copies présentes dans les modules Saito et renvoie le nom de sa classe (`SaitoHub_1_0_3` pour la version 1.0.3).
 - Les onglets communs appartiennent à un seul module Saito. PrestaShop supprime les onglets d'un module
   désinstallé et masque ceux d'un module désactivé : avant cela, le hub les transmet à un autre module
   Saito actif. À l'activation ou à l'installation, un module reprend un menu orphelin ou masqué.

@@ -16,6 +16,7 @@ saito-calendar-event  $HOME/saito-calendar-event
 saito-store-locator   $HOME/saito-store-locator
 saito-mini-cart       $HOME/saito-mini-cart
 saito-swatches        $HOME/saito-swatches
+saito-ai-disclosure   $HOME/saito-ai-disclosure
 "
 
 echo "$PLUGINS" | while read -r slug repo; do
