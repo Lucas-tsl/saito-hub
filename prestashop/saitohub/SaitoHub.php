@@ -29,9 +29,9 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-class SaitoHub_1_0_2
+class SaitoHub_1_0_3
 {
-    const VERSION = '1.0.2';
+    const VERSION = '1.0.3';
 
     /** Onglet « Saito » du menu, dans la section Personnaliser. */
     const MENU = 'AdminSaito';
