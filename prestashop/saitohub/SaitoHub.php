@@ -29,9 +29,9 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-class SaitoHub_1_0_5
+class SaitoHub_1_0_6
 {
-    const VERSION = '1.0.5';
+    const VERSION = '1.0.6';
 
     /** Onglet « Saito » du menu, dans la section Personnaliser. */
     const MENU = 'AdminSaito';
@@ -426,6 +426,49 @@ class SaitoHub_1_0_5
     }
 
     /**
+     * Texte du hub dans la langue du back-office : anglais si elle est
+     * anglaise (en, gb), français sinon. Un module peut embarquer une copie
+     * plus ancienne que celle utilisée : les textes voyagent donc avec cette
+     * classe et pas dans les traductions du module.
+     *
+     * @param string $text Texte français
+     *
+     * @return string
+     */
+    public static function t($text)
+    {
+        $context = Context::getContext();
+        $iso = isset($context->language->iso_code) ? strtolower($context->language->iso_code) : '';
+        $english = self::english();
+
+        return in_array($iso, ['en', 'gb'], true) && isset($english[$text]) ? $english[$text] : $text;
+    }
+
+    /**
+     * Textes anglais du hub. tests/test-i18n-prestashop.php vérifie qu'il n'en manque aucun.
+     *
+     * @return array texte français => texte anglais
+     */
+    public static function english()
+    {
+        return [
+            'Bouton flottant : consentement cookies (Google Consent Mode v2), accessibilité, ajout au panier sticky, stories vidéo et mini-panier.' => 'Floating button: cookie consent (Google Consent Mode v2), accessibility, sticky add to cart, video stories and mini cart.',
+            'Mentions « généré / modifié par IA » sur les produits, images, pages CMS et catégories, icônes officielles de l\'UE, JSON-LD et registre IA.' => '“AI-generated / modified” notices on products, images, CMS pages and categories, official EU icons, JSON-LD and AI register.',
+            'Cache de pages complet et gratuit : pages catalogue servies en 0,1 s aux visiteurs non connectés au panier vide.' => 'Complete, free page cache: catalog pages served in 0.1 s to visitors who are not logged in and have an empty cart.',
+            'Barre d\'information défilante en haut de page : note des avis clients et messages promotionnels.' => 'Scrolling information bar at the top of the page: customer review rating and promotional messages.',
+            'Saito · Tableau de bord' => 'Saito · Dashboard',
+            'Les modules Saito installés sur cette boutique, et ceux qui peuvent l\'être.' => 'The Saito modules installed in this shop, and those that can be.',
+            'Actif, version %s' => 'Active, version %s',
+            'Installé mais désactivé, version %s' => 'Installed but disabled, version %s',
+            'Non installé' => 'Not installed',
+            'Réglages' => 'Settings',
+            'Télécharger' => 'Download',
+            'Les modules Saito et leur documentation.' => 'The Saito modules and their documentation.',
+            'Documentation de %s (nouvel onglet)' => 'Documentation for %s (new tab)',
+        ];
+    }
+
+    /**
      * En-tête commun des pages du hub.
      *
      * @param string $intro
@@ -449,29 +492,29 @@ class SaitoHub_1_0_5
      */
     public static function renderDashboard()
     {
-        $html = self::header('Les modules Saito installés sur cette boutique, et ceux qui peuvent l\'être.') . '<div class="saito-hub-cards">';
+        $html = self::header(self::t('Les modules Saito installés sur cette boutique, et ceux qui peuvent l\'être.')) . '<div class="saito-hub-cards">';
         foreach (self::catalog() as $name => $info) {
             $installed = Module::isInstalled($name);
             $module = $installed ? Module::getInstanceByName($name) : null;
             $active = $module && Module::isEnabled($name);
             if ($module && $active) {
-                $status = sprintf('Actif, version %s', $module->version);
+                $status = sprintf(self::t('Actif, version %s'), $module->version);
             } elseif ($module) {
-                $status = sprintf('Installé mais désactivé, version %s', $module->version);
+                $status = sprintf(self::t('Installé mais désactivé, version %s'), $module->version);
             } else {
-                $status = 'Non installé';
+                $status = self::t('Non installé');
             }
             if ($module) {
-                $action = '<a class="btn btn-primary" href="' . self::e(self::settingsUrl($name)) . '"><i class="icon-cogs"></i> Réglages</a>'
+                $action = '<a class="btn btn-primary" href="' . self::e(self::settingsUrl($name)) . '"><i class="icon-cogs"></i> ' . self::e(self::t('Réglages')) . '</a>'
                     . ' <a class="btn btn-link" href="' . self::e($info['docs']) . '" target="_blank" rel="noopener noreferrer">Documentation</a>';
             } else {
-                $action = '<a class="btn btn-default" href="' . self::e(self::downloadUrl($info)) . '" target="_blank" rel="noopener noreferrer"><i class="icon-download"></i> Télécharger</a>'
+                $action = '<a class="btn btn-default" href="' . self::e(self::downloadUrl($info)) . '" target="_blank" rel="noopener noreferrer"><i class="icon-download"></i> ' . self::e(self::t('Télécharger')) . '</a>'
                     . ' <a class="btn btn-link" href="' . self::e($info['docs']) . '" target="_blank" rel="noopener noreferrer">Documentation</a>';
             }
             $html .= '<div class="panel saito-hub-card' . ($module ? ' is-active' : '') . '">'
                 . '<div class="panel-heading">' . self::e($info['name']) . '</div>'
                 . '<p class="saito-hub-status">' . self::e($status) . '</p>'
-                . '<p>' . self::e($info['description']) . '</p>'
+                . '<p>' . self::e(self::t($info['description'])) . '</p>'
                 . '<p class="saito-hub-actions">' . $action . '</p></div>';
         }
 
@@ -485,13 +528,13 @@ class SaitoHub_1_0_5
      */
     public static function renderDocs()
     {
-        $html = self::header('Les modules Saito et leur documentation.')
+        $html = self::header(self::t('Les modules Saito et leur documentation.'))
             . '<div class="panel"><div class="panel-heading"><i class="icon-book"></i> Documentation</div><table class="table"><thead><tr>'
             . '<th>Module</th><th>Description</th><th class="text-center">Documentation</th></tr></thead><tbody>';
         foreach (self::catalog() as $info) {
-            $label = sprintf('Documentation de %s (nouvel onglet)', $info['name']);
+            $label = sprintf(self::t('Documentation de %s (nouvel onglet)'), $info['name']);
             $html .= '<tr><td><strong>' . self::e($info['name']) . '</strong></td>'
-                . '<td>' . self::e($info['description']) . '</td>'
+                . '<td>' . self::e(self::t($info['description'])) . '</td>'
                 . '<td class="text-center"><a class="btn btn-default btn-sm" href="' . self::e($info['docs']) . '" target="_blank" rel="noopener noreferrer"'
                 . ' title="' . self::e($label) . '" aria-label="' . self::e($label) . '"><i class="icon-book" aria-hidden="true"></i></a></td></tr>';
         }
