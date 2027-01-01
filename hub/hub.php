@@ -28,6 +28,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/i18n.php';
+
 define( 'SAITO_HUB_MENU', 'saito' );
 define( 'SAITO_HUB_DOCS_PAGE', 'saito-docs' );
 // Anciens réglages de la page Outils (CSS et JavaScript additionnels), retirée

@@ -18,7 +18,8 @@ class AdminSaitoDashboardController extends ModuleAdminController
     {
         $this->bootstrap = true;
         parent::__construct();
-        $this->meta_title = 'Saito · Tableau de bord';
+        $hub = saito_hub();
+        $this->meta_title = $hub::t('Saito · Tableau de bord');
     }
 
     public function initContent()

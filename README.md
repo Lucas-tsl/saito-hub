@@ -28,7 +28,8 @@ Ce n'est pas un plugin : `hub/` est embarqué dans chaque plugin Saito (`include
 
 ### Mettre à jour
 
-1. Modifier `hub/` ici, et augmenter la version dans `hub/load.php` (`saito_hub_register_version( 'x.y.z', … )`).
+1. Modifier `hub/` ici (avec la traduction anglaise de chaque nouveau texte dans `hub/i18n.php`, vérifiée par
+   `php tests/test-i18n.php`), et augmenter la version dans `hub/load.php` (`saito_hub_register_version( 'x.y.z', … )`).
 2. `bin/sync.sh` recopie `hub/` dans chaque plugin, avec son text domain.
 3. Publier une version de **chaque** plugin : le hub le plus récent l'emporte sur un site où plusieurs plugins Saito sont installés.
 
@@ -51,11 +52,13 @@ Saito Cache, Saito Top Bar). Il ajoute le menu **Personnaliser > Saito** du back
 - `prestashop/saitohub/` est embarqué dans chaque module (`<module>/saitohub/`), avec les contrôleurs
   communs `AdminSaito`, `AdminSaitoDashboard` et `AdminSaitoDocs` (`<module>/controllers/admin/`).
 - Chaque copie déclare sa version (`saito_hub_register()` dans `load.php`) ; `saito_hub()` charge la plus
-  récente des copies présentes dans les modules Saito et renvoie le nom de sa classe (`SaitoHub_1_0_5` pour la version 1.0.5).
+  récente des copies présentes dans les modules Saito et renvoie le nom de sa classe (`SaitoHub_1_0_6` pour la version 1.0.6).
 - Les onglets communs appartiennent à un seul module Saito. PrestaShop supprime les onglets d'un module
   désinstallé et masque ceux d'un module désactivé : avant cela, le hub les transmet à un autre module
   Saito actif. À l'activation ou à l'installation, un module reprend un menu orphelin ou masqué.
 - Le logo Saito remplace l'icône du menu (hook `displayBackOfficeHeader`).
+- Les textes sont en français dans le code. Sur un back-office en anglais (`en`, `gb`), `t()` les remplace par
+  ceux de `english()` : ajouter là la traduction de chaque nouveau texte (`php tests/test-i18n-prestashop.php`).
 
 ### Licence
 
