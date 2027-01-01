@@ -93,7 +93,7 @@ function saito_hub_catalog() {
 			'github'      => 'https://github.com/Lucas-tsl/saito-store-locator',
 			'docs'        => '',
 			'notion'      => 'https://www.notion.so/3ff1a86510698181bb3ec3c787c94fb2',
-			'wporg'       => '',
+			'wporg'       => 'https://wordpress.org/plugins/saito-store-locator/',
 		),
 		'swatches'       => array(
 			'name'        => 'Saito Swatches',
@@ -115,6 +115,14 @@ function saito_hub_catalog() {
 			'name'        => 'Saito AI Disclosure',
 			'description' => __( 'Mentions « généré ou modifié par IA » sur les articles, pages, produits et images.', 'saito-hub' ),
 			'github'      => 'https://github.com/Lucas-tsl/saito-ai-disclosure',
+			'docs'        => '',
+			'notion'      => '',
+			'wporg'       => 'https://wordpress.org/plugins/saito-ai-disclosure/',
+		),
+		'try-on'         => array(
+			'name'        => 'Saito Try-On',
+			'description' => __( 'Essayage du maquillage sur son propre visage, à la caméra ou sur une photo, puis ajout au panier WooCommerce.', 'saito-hub' ),
+			'github'      => 'https://github.com/Lucas-tsl/saito-try-on',
 			'docs'        => '',
 			'notion'      => '',
 			'wporg'       => '',
