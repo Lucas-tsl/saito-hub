@@ -33,4 +33,5 @@ Funnel Display (Google Fonts, licence OFL) : 700 pour les titres, 400 pour le te
 
 - **WordPress.org** (`.wordpress-org/assets/`) : `icon-128x128.png`, `icon-256x256.png`, `banner-772x250.png`, `banner-1544x500.png`.
 - **PrestaShop** : `logo.png` à la racine du module ; 57 × 57 px pour la fiche Addons.
+- **GitHub** : bannière en tête du README, depuis `.wordpress-org/assets/` (WordPress) ou `.github/banner.png` (PrestaShop, hors du zip du module).
 - **Menus** : `hub/assets/` (WordPress) et `prestashop/saitohub/` (PrestaShop), recopiés dans chaque extension par `bin/`.
