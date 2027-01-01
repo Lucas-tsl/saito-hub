@@ -29,9 +29,9 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-class SaitoHub_1_0_4
+class SaitoHub_1_0_5
 {
-    const VERSION = '1.0.4';
+    const VERSION = '1.0.5';
 
     /** Onglet « Saito » du menu, dans la section Personnaliser. */
     const MENU = 'AdminSaito';
@@ -438,7 +438,7 @@ class SaitoHub_1_0_4
 
         return '<style>.saito-hub-head{display:flex;align-items:center;gap:12px;margin:0 0 16px}.saito-hub-head p{margin:0;font-size:14px}'
             . '.saito-hub-cards{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px}.saito-hub-card{flex:1 1 280px;max-width:420px;margin:0;display:flex;flex-direction:column}'
-            . '.saito-hub-card.is-active{border-top:3px solid #5b4bd1}.saito-hub-card .saito-hub-status{font-weight:600}.saito-hub-card .saito-hub-actions{margin-top:auto;margin-bottom:0}.saito-hub-card .saito-hub-actions .btn i{margin-right:4px}</style>'
+            . '.saito-hub-card.is-active{border-top:3px solid #0b5d43!important}.saito-hub-card .saito-hub-status{font-weight:600}.saito-hub-card .saito-hub-actions{margin-top:auto;margin-bottom:0}.saito-hub-card .saito-hub-actions .btn i{margin-right:4px}</style>'
             . '<div class="saito-hub-head"><img src="' . self::e($logo) . '" alt="" width="40" height="40"><p>' . self::e($intro) . '</p></div>';
     }
 
