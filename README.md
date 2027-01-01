@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="marque/logo/logo-fond-sombre.svg">
+  <img src="marque/logo/logo-couleur.svg" alt="Saito" width="220">
+</picture>
+
 # Saito Hub
 
 Menu « Saito » commun aux extensions Saito, pour **WordPress** et pour **PrestaShop** : un seul dépôt, deux dossiers.
