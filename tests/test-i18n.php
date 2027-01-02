@@ -1,6 +1,6 @@
 <?php
 /**
- * Textes anglais : chaque texte du code doit avoir sa traduction dans
+ * Textes français : chaque texte du code doit avoir sa traduction dans
  * hub/i18n.php, avec les mêmes marqueurs (%s, {amount}, balises).
  * Sans WordPress : php tests/test-i18n.php
  *
@@ -72,7 +72,7 @@ function saito_hub_test_placeholders( $text ) {
 }
 
 $skip         = '#/(tests|vendor)/#';
-$dictionary   = saito_hub_dictionary_en();
+$dictionary   = saito_hub_dictionary_fr();
 $failures     = array();
 $used         = array();
 $plural_pairs = array();
@@ -95,28 +95,29 @@ foreach ( array_keys( $used ) as $string ) {
 		$failures[] = 'sans traduction : ' . $string;
 	}
 }
-foreach ( $dictionary as $french => $english ) {
-	if ( ! isset( $used[ $french ] ) ) {
-		$failures[] = 'plus utilisé dans le code : ' . $french;
+foreach ( $dictionary as $english => $french ) {
+	if ( ! isset( $used[ $english ] ) ) {
+		$failures[] = 'plus utilisé dans le code : ' . $english;
 	}
 	if ( saito_hub_test_placeholders( $french ) !== saito_hub_test_placeholders( $english ) ) {
-		$failures[] = 'marqueurs différents : ' . $french;
+		$failures[] = 'marqueurs différents : ' . $english;
 	}
 }
 
-// Le filtre ne traduit qu'en anglais, que ce text domain, et laisse passer une autre traduction.
-$french  = array_key_first( array_diff_assoc( $dictionary, array_combine( array_keys( $dictionary ), array_keys( $dictionary ) ) ) );
-$english = $dictionary[ $french ];
+// Le filtre ne traduit qu'en français, que ce text domain, et laisse passer une autre traduction.
+$english = array_key_first( array_diff_assoc( $dictionary, array_combine( array_keys( $dictionary ), array_keys( $dictionary ) ) ) );
+$french  = $dictionary[ $english ];
 $cases   = array(
-	array( 'fr_FR', $french, 'saito-hub', $french ),
-	array( 'en_US', $french, 'saito-hub', $english ),
-	array( 'en_GB', $french, 'saito-hub', $english ),
-	array( 'en_US', $french, 'autre-domaine', $french ),
-	array( 'en_US', 'Autre traduction', 'saito-hub', 'Autre traduction' ),
+	array( 'en_US', $english, 'saito-hub', $english ),
+	array( 'fr_FR', $english, 'saito-hub', $french ),
+	array( 'fr_CA', $english, 'saito-hub', $french ),
+	array( 'de_DE', $english, 'saito-hub', $english ),
+	array( 'fr_FR', $english, 'autre-domaine', $english ),
+	array( 'fr_FR', 'Autre traduction', 'saito-hub', 'Autre traduction' ),
 );
 foreach ( $cases as $case ) {
 	$locale = $case[0];
-	if ( saito_hub_translate( $case[1], $french, $case[2] ) !== $case[3] ) {
+	if ( saito_hub_translate( $case[1], $english, $case[2] ) !== $case[3] ) {
 		$failures[] = 'filtre : ' . implode( ' | ', $case );
 	}
 }
@@ -125,4 +126,4 @@ if ( $failures ) {
 	fwrite( STDERR, implode( "\n", $failures ) . "\n\n" . count( $failures ) . " échec(s).\n" );
 	exit( 1 );
 }
-echo 'OK : ' . count( $used ) . " textes traduits en anglais.\n";
+echo 'OK : ' . count( $used ) . " textes traduits en français.\n";
