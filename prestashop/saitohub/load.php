@@ -67,4 +67,4 @@ if (!function_exists('saito_hub_register')) {
     }
 }
 
-saito_hub_register('1.0.6', 'SaitoHub_1_0_6', __DIR__ . '/SaitoHub.php');
+saito_hub_register('1.0.7', 'SaitoHub_1_0_7', __DIR__ . '/SaitoHub.php');

@@ -19,6 +19,7 @@
  *   enable()    : parent::enable() puis $hub::enable($this);
  *   disable()   : $hub::disable($this); puis parent::disable();
  *   hookDisplayBackOfficeHeader() : $hub = saito_hub(); return $hub::backOfficeHeader();
+ *   getContent() : $hub = saito_hub(); return $output . $hub::supportLink();
  *   hookActionAdminMenuTabsModifier($params) : $hub = saito_hub(); $hub::menuTabs($params['tabs']);
  *
  * @author    Troteseil Lucas
@@ -29,9 +30,12 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-class SaitoHub_1_0_6
+class SaitoHub_1_0_7
 {
-    const VERSION = '1.0.6';
+    const VERSION = '1.0.7';
+
+    /** Page Buy Me a Coffee de l'auteur. */
+    const SUPPORT_URL = 'https://buymeacoffee.com/lucastsl';
 
     /** Onglet « Saito » du menu, dans la section Personnaliser. */
     const MENU = 'AdminSaito';
@@ -462,10 +466,22 @@ class SaitoHub_1_0_6
             'Installé mais désactivé, version %s' => 'Installed but disabled, version %s',
             'Non installé' => 'Not installed',
             'Réglages' => 'Settings',
+            'Offrir un café' => 'Buy me a coffee',
             'Télécharger' => 'Download',
             'Les modules Saito et leur documentation.' => 'The Saito modules and their documentation.',
             'Documentation de %s (nouvel onglet)' => 'Documentation for %s (new tab)',
         ];
+    }
+
+    /**
+     * Lien « Offrir un café », à ajouter en bas de l'écran de configuration du module.
+     *
+     * @return string
+     */
+    public static function supportLink()
+    {
+        return '<p class="text-center" style="margin-top:8px"><a href="' . self::e(self::SUPPORT_URL) . '" target="_blank" rel="noopener noreferrer">'
+            . self::e(self::t('Offrir un café')) . '</a></p>';
     }
 
     /**

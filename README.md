@@ -21,6 +21,7 @@ avec elles. Les zips à installer sont ceux des extensions.
 - **Saito > Tableau de bord** : les plugins Saito, installés ou non.
 - **Un sous-menu par plugin actif**, ajouté par le plugin lui-même.
 - **Saito > Documentation** : code source, documentation, Notion, WordPress.org.
+- **Extensions** : un lien « Offrir un café » (Buy Me a Coffee) sur la ligne de chaque plugin Saito actif.
 
 ### Fonctionnement
 
@@ -52,11 +53,12 @@ Saito Cache, Saito Top Bar). Il ajoute le menu **Personnaliser > Saito** du back
 - `prestashop/saitohub/` est embarqué dans chaque module (`<module>/saitohub/`), avec les contrôleurs
   communs `AdminSaito`, `AdminSaitoDashboard` et `AdminSaitoDocs` (`<module>/controllers/admin/`).
 - Chaque copie déclare sa version (`saito_hub_register()` dans `load.php`) ; `saito_hub()` charge la plus
-  récente des copies présentes dans les modules Saito et renvoie le nom de sa classe (`SaitoHub_1_0_6` pour la version 1.0.6).
+  récente des copies présentes dans les modules Saito et renvoie le nom de sa classe (`SaitoHub_1_0_7` pour la version 1.0.7).
 - Les onglets communs appartiennent à un seul module Saito. PrestaShop supprime les onglets d'un module
   désinstallé et masque ceux d'un module désactivé : avant cela, le hub les transmet à un autre module
   Saito actif. À l'activation ou à l'installation, un module reprend un menu orphelin ou masqué.
 - Le logo Saito remplace l'icône du menu (hook `displayBackOfficeHeader`).
+- `$hub::supportLink()` renvoie le lien « Offrir un café », que chaque module ajoute en bas de sa configuration (`getContent()`).
 - Les textes sont en français dans le code. Sur un back-office en anglais (`en`, `gb`), `t()` les remplace par
   ceux de `english()` : ajouter là la traduction de chaque nouveau texte (`php tests/test-i18n-prestashop.php`).
 
