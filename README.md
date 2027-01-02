@@ -29,7 +29,7 @@ Ce n'est pas un plugin : `hub/` est embarqué dans chaque plugin Saito (`include
 
 ### Mettre à jour
 
-1. Modifier `hub/` ici (avec la traduction anglaise de chaque nouveau texte dans `hub/i18n.php`, vérifiée par
+1. Modifier `hub/` ici (les textes en anglais, avec la traduction française de chaque nouveau texte dans `hub/i18n.php`, vérifiée par
    `php tests/test-i18n.php`), et augmenter la version dans `hub/load.php` (`saito_hub_register_version( 'x.y.z', … )`).
 2. `bin/sync.sh` recopie `hub/` dans chaque plugin, avec son text domain.
 3. Publier une version de **chaque** plugin : le hub le plus récent l'emporte sur un site où plusieurs plugins Saito sont installés.
